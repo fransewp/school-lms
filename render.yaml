@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: school-lms
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "SMA Harapan Kediri"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_LOCALE
+        value: id
+      - key: TIMEZONE
+        value: Asia/Jakarta
+      - key: SCHOOL_NAME
+        value: "SMA Harapan Kediri"
+      - key: SCHOOL_PORTAL_TITLE
+        value: "Portal Akademik SMA Harapan"
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log
+      - key: MAIL_STATUS
+        value: "off"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DEMO_SEEDER
+        value: PilotKediriSeeder
