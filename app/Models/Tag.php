@@ -1,0 +1,106 @@
+<?php
+
+// SPDX-License-Identifier: MIT
+// (c) 2025 GegoSoft Technologies and GegoK12 Contributors
+
+namespace App\Models;
+
+use App\Traits\Common;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+/**
+ * Class Tag
+ *
+ * Model for managing post tags.
+ *
+ * @property int $id
+ * @property string $tag_name
+ * @property \DateTime $created_at
+ * @property \DateTime $updated_at
+ * @property int $tagCount
+ * @property-read Collection|Post[] $posts
+ * @property-read Collection|PostTag[] $posttag
+ *
+ * @mixin \Eloquent
+ */
+class Tag extends Model
+{
+    //
+
+    use Common;
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'tags';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'tag_name',
+        'name',
+        'slug',
+        'type',
+        'order_column',
+    ];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'name' => 'array',
+        'slug' => 'array',
+    ];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+
+    /**
+     * Get posts with this tag.
+     *
+     * @return BelongsToMany
+     */
+    public function posts()
+    {
+        return $this->belongsToMany(Post::class);
+    }
+
+    /**
+     * Get post tags for this tag.
+     *
+     * @return BelongsToMany
+     */
+    public function posttag()
+    {
+        return $this->belongsToMany(PostTag::class);
+    }
+
+    /**
+     * Get count of posts with this tag.
+     *
+     * @param  string  $tag_name
+     * @return int
+     */
+    public function getTag($tag_name)
+    {
+
+        $tag = Tag::where('tag_name', $tag_name)->first();
+
+        $count = PostTag::where('tag_id', $tag->id)->count();
+
+        return $count;
+
+    }
+}

@@ -1,0 +1,9 @@
+ @extends('layouts.admin.settings-layout')
+@section('content')
+<div class="w-full main-content flex h-auto">
+<div class="flex flex-col lg:flex-row w-full">
+<!-- settings sidebar start -->
+@include('admin.settings.seodetail_settings')
+</div>
+</div>
+@endsection
